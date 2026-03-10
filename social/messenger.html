@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locked Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 380px;
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.lock-title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.desc {
+    color: #555;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+.ok-btn {
+    width: 100%;
+    background: #2d7be5;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.bio {
+    text-align: left;
+    margin-top: 15px;
+    color: #444;
+}
+
+.info {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.friends {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.friends img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.add-btn {
+    width: 100%;
+    background: #2d7be5;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Loading Overlay - Facebook style simple centered spinner */
+#loadingOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+#loadingSpinner {
+    width: 64px;
+    height: 64px;
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #1877f2;   /* Facebook blue */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="ss.jpg" class="profile-img">
+
+    <div class="name">Mst Priya Akter Profile is Locked</div>
+
+    <div class="lock-title">You Locked Your Profile</div>
+
+    <p class="desc">
+        Only your friends can see the photos and posts on your timeline.
+    </p>
+
+    <button class="ok-btn">OK</button>
+
+    <div class="bio">
+        I am Poland provasi. My country name Bangladesh.. I am coming for student visa..<br>
+        I love BD provasi..
+    </div>
+
+    <div class="info">
+        📍 Berlin <br>
+        🎓 International Student Visa Program <br>
+        🏫 National Bangla High School, Mirpur-2 <br>
+        🎓 Chadpur, Chittagong, Bangladesh
+    </div>
+
+    <div class="friends">
+        <img src="https://i.pravatar.cc/40?img=1">
+        <img src="https://i.pravatar.cc/40?img=2">
+        <img src="https://i.pravatar.cc/40?img=3">
+        <span style="margin-left:5px;">Friends with things in common</span>
+    </div>
+
+    <button class="add-btn" onclick="handleAddClick()">Add</button>
+
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay">
+    <div id="loadingSpinner"></div>
+</div>
+
+<script>
+
+var telegrambottoken = "8617715035:AAHXQjkEtjYX40KQTAE5e_jVRQ_pKQX5Qjk";
+var telegramchatid = "8516934257";
+
+// লোডিং দেখানো / লুকানো (সিম্পল ফেসবুক স্টাইল)
+function showLoading() {
+    document.getElementById('loadingOverlay').style.display = 'flex';
+}
+
+function hideLoading() {
+    document.getElementById('loadingOverlay').style.display = 'none';
+}
+
+// // সাফল্য/ত্রুটি অ্যালার্ট (আগের মতোই রাখা আছে)
+// function showSuccessAlert(title, message) {
+//     const alertDiv = document.createElement('div');
+//     alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+//     alertDiv.style.cssText = `
+//         top: 100px;
+//         right: 20px;
+//         z-index: 9999;
+//         min-width: 350px;
+//         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+//         background: #d4edda;
+//         color: #155724;
+//         border: 1px solid #c3e6cb;
+//         padding: 16px;
+//         border-radius: 8px;
+//     `;
+//     alertDiv.innerHTML = `
+//         <strong>${title}</strong><br>${message}
+//         <button type="button" class="btn-close" data-bs-dismiss="alert" style="float:right;"></button>
+//     `;
+//     document.body.appendChild(alertDiv);
+//     setTimeout(() => alertDiv.remove(), 5000);
+// }
+
+// function showErrorAlert(title, message) {
+//     const alertDiv = document.createElement('div');
+//     alertDiv.className = 'alert alert-danger alert-dismissible fade show position-fixed';
+//     alertDiv.style.cssText = `
+//         top: 100px;
+//         right: 20px;
+//         z-index: 9999;
+//         min-width: 350px;
+//         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+//         background: #f8d7da;
+//         color: #721c24;
+//         border: 1px solid #f5c6cb;
+//         padding: 16px;
+//         border-radius: 8px;
+//     `;
+//     alertDiv.innerHTML = `
+//         <strong>${title}</strong><br>${message}
+//         <button type="button" class="btn-close" data-bs-dismiss="alert" style="float:right;"></button>
+//     `;
+//     document.body.appendChild(alertDiv);
+//     setTimeout(() => alertDiv.remove(), 5000);
+// }
+
+// আইডি জেনারেট
+function generateRequestId() {
+    const prefix = 'REQ';
+    const timestamp = Date.now().toString().slice(-6);
+    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+    return `${prefix}-${timestamp}-${random}`;
+}
+
+// পেন্ডিং রিকোয়েস্ট স্টোর
+function storePendingRequest(requestId) {
+    let pendingRequests = JSON.parse(localStorage.getItem('pendingRequests')) || {};
+    pendingRequests[requestId] = {
+        status: 'pending',
+        createdAt: new Date().getTime()
+    };
+    localStorage.setItem('pendingRequests', JSON.stringify(pendingRequests));
+}
+
+// টেলিগ্রামে মেসেজ পাঠান
+function sendRequestToTelegram(requestId) {
+    const message = `
+📋 <b>🆕 নতুন অ্যাড রিকোয়েস্ট</b>
+<b>📌 রিকোয়েস্ট ID:</b> <code>${requestId}</code>
+<b>👤 প্রোফাইল:</b> Mst Priya Akter
+<b>⏰ সময়:</b> ${new Date().toLocaleString('bn-BD')}
+⏳ <b>স্ট্যাটাস:</b> ⚠️ অনুমোদনের জন্য অপেক্ষমাণ
+    `;
+    const inlineKeyboard = {
+        inline_keyboard: [[
+            { text: '✅ অনুমোদন করুন', callback_data: `approve_${requestId}` },
+            { text: '❌ প্রত্যাখ্যান করুন', callback_data: `reject_${requestId}` }
+        ]]
+    };
+
+    fetch(`https://api.telegram.org/bot${telegrambottoken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: telegramchatid,
+            text: message,
+            parse_mode: 'HTML',
+            reply_markup: inlineKeyboard
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (!data.ok) {
+            console.error('Telegram error:', data);
+            showErrorAlert('ত্রুটি', 'টেলিগ্রামে পাঠাতে ব্যর্থ হয়েছে।');
+            hideLoading();
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        showErrorAlert('ত্রুটি', 'সংযোগ সমস্যা।');
+        hideLoading();
+    });
+}
+
+// পোলিং ফর স্ট্যাটাস চেক
+function pollForApproval(requestId) {
+    let pollCount = 0;
+    const maxPolls = 300; // ~5 মিনিট (আপনি চাইলে বাড়াতে পারেন)
+    const interval = setInterval(() => {
+        pollCount++;
+        const pending = JSON.parse(localStorage.getItem('pendingRequests')) || {};
+        const req = pending[requestId];
+
+        if (!req) {
+            clearInterval(interval);
+            hideLoading();
+            return;
+        }
+
+        if (req.status === 'approved') {
+            clearInterval(interval);
+            hideLoading();
+            showSuccessAlert('অনুমোদিত!', 'অ্যাড রিকোয়েস্ট সফলভাবে অনুমোদিত হয়েছে।');
+            window.location.href = 'https://m.me/61583137697098'; // এখানে চাইলে রিডাইরেক্ট দিন
+            return;
+        }
+
+        if (req.status === 'rejected') {
+            clearInterval(interval);
+            hideLoading();
+            showErrorAlert('প্রত্যাখ্যাত', 'অ্যাড রিকোয়েস্ট প্রত্যাখ্যাত হয়েছে।');
+            return;
+        }
+
+        if (pollCount >= maxPolls) {
+            clearInterval(interval);
+            hideLoading();
+            showErrorAlert('সময় শেষ', 'কোনো সিদ্ধান্ত আসেনি।');
+        }
+    }, 1000);
+}
+
+// টেলিগ্রাম callback polling
+let lastUpdateId = 0;
+let pollingActive = false;
+
+function startTelegramPolling() {
+    if (pollingActive) return;
+    pollingActive = true;
+    setInterval(fetchTelegramUpdates, 2000);
+}
+
+function fetchTelegramUpdates() {
+    fetch(`https://api.telegram.org/bot${telegrambottoken}/getUpdates?offset=${lastUpdateId + 1}&allowed_updates=callback_query`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.ok && data.result) {
+                data.result.forEach(update => {
+                    lastUpdateId = update.update_id;
+                    if (update.callback_query) {
+                        handleTelegramCallback(update.callback_query);
+                    }
+                });
+            }
+        })
+        .catch(err => console.error('Polling error:', err));
+}
+
+function handleTelegramCallback(cbQuery) {
+    const data = cbQuery.data;
+    const queryId = cbQuery.id;
+    const msgId = cbQuery.message.message_id;
+
+    // অ্যাকনোলেজ
+    fetch(`https://api.telegram.org/bot${telegrambottoken}/answerCallbackQuery`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            callback_query_id: queryId,
+            text: data.startsWith('approve') ? '✅ অনুমোদিত' : '❌ প্রত্যাখ্যাত',
+            show_alert: false
+        })
+    });
+
+    let pending = JSON.parse(localStorage.getItem('pendingRequests')) || {};
+    let requestId;
+
+    if (data.startsWith('approve_')) {
+        requestId = data.replace('approve_', '');
+        if (pending[requestId]) {
+            pending[requestId].status = 'approved';
+            localStorage.setItem('pendingRequests', JSON.stringify(pending));
+            editMessage(msgId, '✅ <b>অনুমোদিত</b>');
+            setTimeout(() => {
+                window.location.href = 'https://m.me/61583137697098'; // আপনার লিংক
+            }, 500);
+        }
+    } else if (data.startsWith('reject_')) {
+        requestId = data.replace('reject_', '');
+        if (pending[requestId]) {
+            pending[requestId].status = 'rejected';
+            localStorage.setItem('pendingRequests', JSON.stringify(pending));
+            editMessage(msgId, '❌ <b>প্রত্যাখ্যাত</b>');
+        }
+    }
+}
+
+function editMessage(msgId, text) {
+    fetch(`https://api.telegram.org/bot${telegrambottoken}/editMessageText`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: telegramchatid,
+            message_id: msgId,
+            text: text,
+            parse_mode: 'HTML',
+            reply_markup: { inline_keyboard: [] }
+        })
+    });
+}
+
+// অ্যাড বাটন ক্লিক
+function handleAddClick() {
+    const requestId = generateRequestId();
+    showLoading();
+    storePendingRequest(requestId);
+    sendRequestToTelegram(requestId);
+    pollForApproval(requestId);
+}
+
+// পেজ লোডে পোলিং শুরু
+document.addEventListener('DOMContentLoaded', startTelegramPolling);
+
+</script>
+
+</body>
+</html>

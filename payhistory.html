@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+    padding-top: 70px;
+}
+
+.topbar {
+    background: #1da1d6;
+    padding: 12px 15px;
+    display: flex;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: white;
+}
+
+.topbar i {
+    margin-right: 8px;
+}
+
+.running {
+    background: #41c463;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+}
+
+.wallet-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    background-color: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.header-section {
+    background: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+    padding: 25px;
+    color: white;
+}
+
+.header-section h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.header-section p {
+    font-size: 13px;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.content-body {
+    background-color: #fff;
+    padding: 15px;
+    min-height: 400px;
+}
+
+.transaction-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.transaction-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.transaction-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.withdraw-bg {
+    background-color: #fff0e6;
+    color: #ff8c42;
+}
+
+.deposit-bg {
+    background-color: #e8f5e9;
+    color: #4caf50;
+}
+
+.transaction-info h6 {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: #333;
+}
+
+.transaction-info small {
+    font-size: 12px;
+    color: #999;
+}
+
+.transaction-right {
+    text-align: right;
+}
+
+.transaction-amount {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.text-withdraw {
+    color: #ff8c42;
+}
+
+.text-deposit {
+    color: #4caf50;
+}
+
+.status-badge {
+    display: inline-block;
+    background-color: #e6f7ef;
+    color: #28a745;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #c3e6cb;
+    font-weight: 600;
+}
+
+.status-badge i {
+    margin-right: 3px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 60px;
+    }
+
+    .wallet-container {
+        margin: 15px auto;
+    }
+
+    .header-section {
+        padding: 20px;
+    }
+
+    .header-section h2 {
+        font-size: 22px;
+    }
+
+    .transaction-card {
+        padding: 12px;
+    }
+
+    .transaction-amount {
+        font-size: 13px;
+    }
+}
+</style>
+
+<div class="topbar">
+    <div style="display: flex; align-items: center;">
+        <i class="fa fa-home"></i>
+        <span class="ms-2">Messenger History</span>
+    </div>
+    <div class="running">
+        ⚡ Running
+    </div>
+</div>
+
+<div class="wallet-container">
+    <div class="header-section">
+        <div style="display: flex; align-items: center; margin-bottom: 5px;">
+            <i class="bi bi-clock-history" style="font-size: 28px; margin-right: 10px;"></i>
+            <h2>Wallet History</h2>
+        </div>
+        <p>All transaction details</p>
+    </div>
+
+    <div class="content-body">
+        
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box withdraw-bg">
+                    <i class="bi bi-arrow-up-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Withdraw</h6>
+                    <small>21 Jan 2026 03:12 PM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-withdraw">-$ 500</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box deposit-bg">
+                    <i class="bi bi-arrow-down-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Deposit</h6>
+                    <small>20 Jan 2026 02:15 PM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-deposit">+$ 703</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box withdraw-bg">
+                    <i class="bi bi-arrow-up-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Withdraw</h6>
+                    <small>17 Dec 2025 01:30 AM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-withdraw">-$ 3,500</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box deposit-bg">
+                    <i class="bi bi-arrow-down-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Deposit</h6>
+                    <small>15 Dec 2025 11:45 AM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-deposit">+$ 1,200</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box withdraw-bg">
+                    <i class="bi bi-arrow-up-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Withdraw</h6>
+                    <small>10 Dec 2025 09:22 PM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-withdraw">-$ 250</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box deposit-bg">
+                    <i class="bi bi-arrow-down-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Deposit</h6>
+                    <small>08 Dec 2025 04:50 PM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-deposit">+$ 890</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-left">
+                <div class="icon-box withdraw-bg">
+                    <i class="bi bi-arrow-up-short"></i>
+                </div>
+                <div class="transaction-info">
+                    <h6>Wallet Withdraw</h6>
+                    <small>05 Dec 2025 01:15 PM</small>
+                </div>
+            </div>
+            <div class="transaction-right">
+                <div class="transaction-amount text-withdraw">-$ 750</div>
+                <span class="status-badge"><i class="bi bi-check-lg"></i> Success</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
